@@ -7,7 +7,6 @@ let counterInterval;
 
 playPauseButton.addEventListener("click", () => {
     if (!isRunning) {
-        console.log("mukodik");
         isRunning = true;
         counterInterval = setInterval(() => {
             counter++;
@@ -21,7 +20,6 @@ playPauseButton.addEventListener("click", () => {
 
 stopButton.addEventListener("click", () => {
     clearInterval(counterInterval);
-    console.log("megallit");
     isRunning = false;
     counter = 0;
     timeDisplay.textContent = "00:00.0";
