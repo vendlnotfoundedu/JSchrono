@@ -5,13 +5,15 @@ const colorSelect = document.getElementById("select-color");
 const sizeSelect = document.getElementById("select-size");
 const shapeSelect = document.getElementById("select-shape");
 
+const filterColor = (color) => `li:not(:has(.text-${color}-500))`;
+
 colorSelect.addEventListener("change", (event) => {
     // Handle color change
     console.log("Color changed to:", event.target.value);
-    const redShapes = document.querySelectorAll("li:has(.text-red-500)");
-    console.log("Red shapes:", redShapes);
+    const filteredColors = document.querySelectorAll(filterColor(event.target.value));
+
     const listItems = document.getElementById("shape-list");
-    redShapes.forEach((shape) => {
+    filteredColors.forEach((shape) => {
         listItems.removeChild(shape);
     });
 });
