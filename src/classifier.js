@@ -140,21 +140,24 @@ canvas.addEventListener("pointerleave", () => (drawing = false));
 
 // Store: save the drawing as a training sample under the chosen label
 storeButton.addEventListener("click", () => {
-
+    //store event listener
+    const input = canvasToInput();
+    const label = labelInput.value;
+    // brain.js format: the output is an object with the label as key
+    samples.push({ input, output: { [label]: 1 } });
+    setMessage(`Stored a "${label}".`);
+    renderCounts();
+    clear();
 });
 
 // Clear: wipe the canvas
 clearButton.addEventListener("click", clear);
 
 // Train: build a fresh network and train it on all stored samples
-trainButton.addEventListener("click", () => {
-	
-});
+trainButton.addEventListener("click", () => {});
 
 // Classify: ask the trained network what the current drawing is
-classifyButton.addEventListener("click", () => {
-	
-});
+classifyButton.addEventListener("click", () => {});
 
 // start with a white canvas
 clear();
