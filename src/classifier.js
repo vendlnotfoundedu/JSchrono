@@ -154,10 +154,25 @@ storeButton.addEventListener("click", () => {
 clearButton.addEventListener("click", clear);
 
 // Train: build a fresh network and train it on all stored samples
-trainButton.addEventListener("click", () => {});
+trainButton.addEventListener("click", () => {
+    net = new brain.NeuralNetwork({
+        hiddenLayers: [64],
+    });
+    net.train(samples, {
+        iterations: 2000,
+        errorThresh: 0.005,
+    });
+    classifyButton.disabled = false;
+    setMessage(`Trained on ${samples.length} samples.`);
+});
 
 // Classify: ask the trained network what the current drawing is
-classifyButton.addEventListener("click", () => {});
+classifyButton.addEventListener("click", () => {
+    const input = canvasToInput();
+    const output = brain.likely(input, net);
+    const prob = net.run(input)[output];
+    setMessage(`I think it's a "${output}" (confidence ${Math.round(prob * 100)}%).`);
+});
 
 // start with a white canvas
 clear();
